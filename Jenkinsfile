@@ -3,12 +3,12 @@ pipeline{
         stages{
             stage('frontend image build'){
                 steps{
-                    sh 'docker build -t gadgetkartfrontend .'
+                    sh 'docker build -t gadgetkartfrontend ./frontend'
                 }
             }
             stage('backend image build'){
                 steps{
-                    sh 'docker build -t gadgetkartbackend .'
+                    sh 'docker build -t gadgetkartbackend ./backend'
                 }
             }
             stage('network create'){
