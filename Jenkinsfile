@@ -31,13 +31,7 @@ pipeline{
                     sh 'docker run -d -p 3002:80 --network gadgetkartnetwork --name gadgetkart-frontend gadgetkartfrontend'
                 }
             }
-            post{
-                success{
-                    echo 'pipeline completed successfully'
-                }
-                failure{
-                    echo 'pipeline failed'
-                }
+           
             }
         }
-    }
+    
