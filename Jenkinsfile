@@ -1,6 +1,6 @@
 pipeline{
     agent any
-        Stages{
+        stages{
             stage('frontend image build'){
                 step{
                     sh 'docker build -t gadgetkartfrontend .'
