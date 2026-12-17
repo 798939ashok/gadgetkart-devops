@@ -1,5 +1,5 @@
 pipeline{
-    agent any{
+    agent any
         Stages{
             stage('frontend image build'){
                 step{
@@ -41,4 +41,3 @@ pipeline{
             }
         }
     }
-}
