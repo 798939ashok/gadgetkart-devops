@@ -144,3 +144,5 @@ Send the token as `Authorization: Bearer <token>`.
 
 - Gadget images are local SVGs served by the frontend (`frontend/public/images`).
 - V1 intentionally has no search, categories, filters, wishlist, bill total or checkout.
+
+

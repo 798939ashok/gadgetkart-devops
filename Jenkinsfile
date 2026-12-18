@@ -35,5 +35,12 @@ pipeline {
                 sh 'docker run -d -p 3002:80 --network gadgetkartnetwork --name gadgetkart-frontend gadgetkartfrontend'
             }
         }
+        stage('test ec2 connection') {
+            steps {
+               sshagent(['ec2-ssh-key']) {
+               sh 'ssh -o StrictHostKeyChecking=no ec2-user@32.237.0.5 "hostname && docker --version"'
+        }
+    }
+}
     }
 }
