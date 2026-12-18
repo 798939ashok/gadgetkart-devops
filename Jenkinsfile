@@ -47,6 +47,7 @@ pipeline {
                             docker build -t gadgetkartfrontend ./frontend
                             docker build -t gadgetkartbackend ./backend
                             docker network create gadgetkartnetwork || true
+                            docker start gadgetkartdb || true
                             if ! docker ps -a --format '{{.Names}}' | grep -qx gadgetkartdb; then
                                 docker run -d -p 3308:3306 --network gadgetkartnetwork --name gadgetkartdb -e MARIADB_ROOT_PASSWORD=root123 -e MARIADB_DATABASE=gadgetkartdb -e MARIADB_USER=gadgetkartuser -e MARIADB_PASSWORD=gadgetkart123 mariadb
                                 sleep 20
@@ -60,6 +61,11 @@ EOF
                     '''
                 }
             }
+        }
+    }
+    post {
+        success {
+            echo 'Frontend URL: http://32.237.0.5:3002'
         }
     }
 }
